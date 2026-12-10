@@ -1,4 +1,4 @@
-import type { User } from "@/types";
+import type { User } from "@/types"
 
 export const MOCK_USERS: User[] = [
   {
@@ -46,16 +46,20 @@ export const MOCK_USERS: User[] = [
     role: "USER",
     accountStatus: "LOCKED",
     walletBalance: 5000,
-    premium: { status: "EXPIRED", startDate: "2026-06-01T00:00:00Z", expirationDate: "2026-08-01T00:00:00Z" },
+    premium: {
+      status: "EXPIRED",
+      startDate: "2026-06-01T00:00:00Z",
+      expirationDate: "2026-08-01T00:00:00Z",
+    },
     createdAt: "2025-06-10T10:00:00Z",
   },
-];
+]
 
-export const GUEST_USER: User | null = null;
+export const GUEST_USER: User | null = null
 
 export const USER_BY_STATE = {
   GUEST: null,
   USER: MOCK_USERS[0],
   PREMIUM: MOCK_USERS[1],
   ADMIN: MOCK_USERS[2],
-} as const;
+} as const

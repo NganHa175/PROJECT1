@@ -1,41 +1,59 @@
-import { Lock, Star, Play, Heart, Clock } from "lucide-react";
-import { clsx } from "clsx";
-import { Link } from "react-router";
-import { useAuth } from "@/hooks/useAuth";
-import type { Movie, Series } from "@/types";
+import { Lock, Star, Play, Heart, Clock } from "lucide-react"
+import { clsx } from "clsx"
+import { Link } from "react-router"
+import { useAuth } from "@/hooks/useAuth"
+import type { Movie, Series } from "@/types"
 
 interface MovieCardProps {
-  item: Movie | Series;
-  type: "movie" | "series";
-  onUnlock?: (item: Movie | Series) => void;
-  showProgress?: boolean;
-  progressSeconds?: number;
-  totalSeconds?: number;
-  className?: string;
+  item: Movie | Series
+  type: "movie" | "series"
+  onUnlock?: (item: Movie | Series) => void
+  showProgress?: boolean
+  progressSeconds?: number
+  totalSeconds?: number
+  className?: string
 }
 
-export default function MovieCard({ item, type, onUnlock, showProgress, progressSeconds = 0, totalSeconds = 1, className }: MovieCardProps) {
-  const { canWatch, hasPremium, getAccess, isAuthenticated } = useAuth();
+export default function MovieCard({
+  item,
+  type,
+  onUnlock,
+  showProgress,
+  progressSeconds = 0,
+  totalSeconds = 1,
+  className,
+}: MovieCardProps) {
+  const { canWatch, hasPremium, getAccess, isAuthenticated } = useAuth()
 
-  const isMovie = type === "movie";
-  const movie = isMovie ? (item as Movie) : null;
-  const series = !isMovie ? (item as Series) : null;
+  const isMovie = type === "movie"
+  const movie = isMovie ? item as Movie : null
+  const series = !isMovie ? item as Series : null
 
-  const accessMode = isMovie ? movie!.accessMode : series!.defaultAccessMode;
-  const resolvedPrice = isMovie ? movie!.resolvedPrice : 0;
-  const contentId = item.id;
+  const accessMode = isMovie ? movie!.accessMode : series!.defaultAccessMode
+  const resolvedPrice = isMovie ? movie!.resolvedPrice : 0
+  const contentId = item.id
 
-  const access = getAccess(contentId);
-  const watchable = canWatch({ accessMode, publicationStatus: item.publicationStatus, contentId });
-  const isLocked = accessMode === "LOCKED" && !hasPremium && !access;
-  const isFree = accessMode === "FREE";
+  const access = getAccess(contentId)
+  const watchable = canWatch({
+    accessMode,
+    publicationStatus: item.publicationStatus,
+    contentId,
+  })
+  const isLocked = accessMode === "LOCKED" && !hasPremium && !access
+  const isFree = accessMode === "FREE"
 
-  const href = isMovie ? `/movie/${item.id}` : `/series/${item.id}`;
+  const href = isMovie ? `/movie/${item.id}` : `/series/${item.id}`
 
-  const progressPct = showProgress && totalSeconds > 0 ? Math.min(100, (progressSeconds / totalSeconds) * 100) : 0;
+  const progressPct =
+    showProgress && totalSeconds > 0
+      ? Math.min(100, (progressSeconds / totalSeconds) * 100)
+      : 0
 
   return (
-    <div className={clsx("group relative flex-shrink-0 cursor-pointer", className)} style={{ width: "clamp(130px, 18vw, 180px)" }}>
+    <div
+      className={clsx("group relative flex-shrink-0 cursor-pointer", className)}
+      style={{ width: "clamp(130px, 18vw, 180px)" }}
+    >
       <Link to={href} className="block">
         <div className="relative aspect-[2/3] rounded-xl overflow-hidden border border-border">
           <img
@@ -68,26 +86,37 @@ export default function MovieCard({ item, type, onUnlock, showProgress, progress
           {/* Status badges */}
           <div className="absolute top-2 left-2 flex flex-col gap-1">
             {isFree && (
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-600/90 text-white">FREE</span>
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-emerald-600/90 text-white">
+                FREE
+              </span>
             )}
             {hasPremium && accessMode === "LOCKED" && (
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-600/90 text-white">PREMIUM</span>
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-amber-600/90 text-white">
+                PREMIUM
+              </span>
             )}
             {access && !hasPremium && (
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-blue-600/90 text-white">UNLOCKED</span>
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-blue-600/90 text-white">
+                UNLOCKED
+              </span>
             )}
           </div>
 
           {/* Rating */}
           <div className="absolute top-2 right-2 flex items-center gap-1 bg-black/60 backdrop-blur-sm rounded-md px-1.5 py-0.5">
             <Star className="w-2.5 h-2.5 text-yellow-400 fill-yellow-400" />
-            <span className="text-white text-[10px] font-semibold">{item.voteAverage.toFixed(1)}</span>
+            <span className="text-white text-[10px] font-semibold">
+              {item.voteAverage.toFixed(1)}
+            </span>
           </div>
 
           {/* Progress bar */}
           {showProgress && progressPct > 0 && (
             <div className="absolute bottom-0 left-0 right-0 h-1 bg-black/40">
-              <div className="h-full bg-primary transition-all" style={{ width: `${progressPct}%` }} />
+              <div
+                className="h-full bg-primary transition-all"
+                style={{ width: `${progressPct}%` }}
+              />
             </div>
           )}
 
@@ -95,7 +124,10 @@ export default function MovieCard({ item, type, onUnlock, showProgress, progress
           {isLocked && isAuthenticated && onUnlock && (
             <div className="absolute bottom-0 inset-x-0 p-2 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-2 group-hover:translate-y-0">
               <button
-                onClick={(e) => { e.preventDefault(); onUnlock(item); }}
+                onClick={(e) => {
+                  e.preventDefault()
+                  onUnlock(item)
+                }}
                 className="w-full text-xs font-semibold py-1.5 rounded-lg bg-primary text-white hover:bg-red-700 transition-colors"
               >
                 Unlock
@@ -105,9 +137,13 @@ export default function MovieCard({ item, type, onUnlock, showProgress, progress
         </div>
 
         <div className="mt-2 px-0.5">
-          <p className="text-foreground text-sm font-medium truncate leading-tight">{item.title}</p>
+          <p className="text-foreground text-sm font-medium truncate leading-tight">
+            {item.title}
+          </p>
           <div className="flex items-center gap-2 mt-0.5">
-            <span className="text-muted-foreground text-xs">{item.releaseYear}</span>
+            <span className="text-muted-foreground text-xs">
+              {item.releaseYear}
+            </span>
             {showProgress && progressSeconds > 0 && (
               <span className="text-muted-foreground text-xs flex items-center gap-0.5">
                 <Clock className="w-2.5 h-2.5" />
@@ -118,5 +154,5 @@ export default function MovieCard({ item, type, onUnlock, showProgress, progress
         </div>
       </Link>
     </div>
-  );
+  )
 }

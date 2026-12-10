@@ -1,13 +1,27 @@
-import { Play } from "lucide-react";
-import { HERO_ROW_1, HERO_ROW_2, HERO_ROW_3, HERO_ROW_4 } from "@/mocks/homeData";
+import { Play } from "lucide-react"
+import {
+  HERO_ROW_1,
+  HERO_ROW_2,
+  HERO_ROW_3,
+  HERO_ROW_4,
+} from "@/mocks/homeData"
 
 interface PosterMosaicProps {
-  onPlayTrailer: () => void;
+  onPlayTrailer: () => void
 }
 
-function PosterRow({ imgs, direction }: { imgs: string[]; direction: "left" | "right" }) {
-  const tripled = [...imgs, ...imgs, ...imgs];
-  const animClass = direction === "left" ? "animate-[scrollLeft_40s_linear_infinite]" : "animate-[scrollRight_40s_linear_infinite]";
+function PosterRow({
+  imgs,
+  direction,
+}: {
+  imgs: string[]
+  direction: "left" | "right"
+}) {
+  const tripled = [...imgs, ...imgs, ...imgs]
+  const animClass =
+    direction === "left"
+      ? "animate-[scrollLeft_40s_linear_infinite]"
+      : "animate-[scrollRight_40s_linear_infinite]"
   return (
     <div className="flex gap-2 overflow-hidden py-1">
       <div className={`flex gap-2 ${animClass} will-change-transform`}>
@@ -21,12 +35,15 @@ function PosterRow({ imgs, direction }: { imgs: string[]; direction: "left" | "r
         ))}
       </div>
     </div>
-  );
+  )
 }
 
 export default function PosterMosaic({ onPlayTrailer }: PosterMosaicProps) {
   return (
-    <div className="relative w-full overflow-hidden" style={{ minHeight: "520px" }}>
+    <div
+      className="relative w-full overflow-hidden"
+      style={{ minHeight: "520px" }}
+    >
       {/* Poster rows */}
       <div className="flex flex-col gap-2 py-4">
         <PosterRow imgs={HERO_ROW_1} direction="left" />
@@ -53,5 +70,5 @@ export default function PosterMosaic({ onPlayTrailer }: PosterMosaicProps) {
         </button>
       </div>
     </div>
-  );
+  )
 }

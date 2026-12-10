@@ -1,15 +1,15 @@
-import * as Dialog from "@radix-ui/react-dialog";
-import { X } from "lucide-react";
-import { clsx } from "clsx";
-import { type ReactNode } from "react";
+import * as Dialog from "@radix-ui/react-dialog"
+import { X } from "lucide-react"
+import { clsx } from "clsx"
+import { type ReactNode } from "react"
 
 interface ModalProps {
-  open: boolean;
-  onClose: () => void;
-  title?: string;
-  children: ReactNode;
-  size?: "sm" | "md" | "lg" | "xl";
-  className?: string;
+  open: boolean
+  onClose: () => void
+  title?: string
+  children: ReactNode
+  size?: "sm" | "md" | "lg" | "xl"
+  className?: string
 }
 
 const sizeClasses = {
@@ -17,9 +17,16 @@ const sizeClasses = {
   md: "max-w-md",
   lg: "max-w-lg",
   xl: "max-w-2xl",
-};
+}
 
-export function Modal({ open, onClose, title, children, size = "md", className }: ModalProps) {
+export function Modal({
+  open,
+  onClose,
+  title,
+  children,
+  size = "md",
+  className,
+}: ModalProps) {
   return (
     <Dialog.Root open={open} onOpenChange={(o) => !o && onClose()}>
       <Dialog.Portal>
@@ -32,11 +39,13 @@ export function Modal({ open, onClose, title, children, size = "md", className }
             "data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
             "data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95",
             sizeClasses[size],
-            className
+            className,
           )}
         >
           {title && (
-            <Dialog.Title className="text-lg font-bold text-foreground mb-4">{title}</Dialog.Title>
+            <Dialog.Title className="text-lg font-bold text-foreground mb-4">
+              {title}
+            </Dialog.Title>
           )}
           <Dialog.Close asChild>
             <button
@@ -50,27 +59,40 @@ export function Modal({ open, onClose, title, children, size = "md", className }
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
-  );
+  )
 }
 
 interface ConfirmDialogProps {
-  open: boolean;
-  onClose: () => void;
-  onConfirm: () => void;
-  title: string;
-  description: string;
-  confirmLabel?: string;
-  cancelLabel?: string;
-  variant?: "danger" | "default";
-  loading?: boolean;
+  open: boolean
+  onClose: () => void
+  onConfirm: () => void
+  title: string
+  description: string
+  confirmLabel?: string
+  cancelLabel?: string
+  variant?: "danger" | "default"
+  loading?: boolean
 }
 
-export function ConfirmDialog({ open, onClose, onConfirm, title, description, confirmLabel = "Confirm", cancelLabel = "Cancel", variant = "default", loading }: ConfirmDialogProps) {
+export function ConfirmDialog({
+  open,
+  onClose,
+  onConfirm,
+  title,
+  description,
+  confirmLabel = "Confirm",
+  cancelLabel = "Cancel",
+  variant = "default",
+  loading,
+}: ConfirmDialogProps) {
   return (
     <Modal open={open} onClose={onClose} title={title} size="sm">
       <p className="text-muted-foreground text-sm mb-6">{description}</p>
       <div className="flex gap-3 justify-end">
-        <button onClick={onClose} className="px-4 py-2 rounded-lg bg-muted text-foreground text-sm font-medium hover:bg-muted/70 transition-colors">
+        <button
+          onClick={onClose}
+          className="px-4 py-2 rounded-lg bg-muted text-foreground text-sm font-medium hover:bg-muted/70 transition-colors"
+        >
           {cancelLabel}
         </button>
         <button
@@ -78,12 +100,14 @@ export function ConfirmDialog({ open, onClose, onConfirm, title, description, co
           disabled={loading}
           className={clsx(
             "px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50",
-            variant === "danger" ? "bg-red-700 text-white hover:bg-red-800" : "bg-primary text-white hover:bg-red-700"
+            variant === "danger"
+              ? "bg-red-700 text-white hover:bg-red-800"
+              : "bg-primary text-white hover:bg-red-700",
           )}
         >
           {loading ? "Processing..." : confirmLabel}
         </button>
       </div>
     </Modal>
-  );
+  )
 }
